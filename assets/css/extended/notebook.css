@@ -54,6 +54,18 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
   background: var(--theme);
   border-bottom: 1px solid var(--border);
 }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .header {
+      background: linear-gradient(165deg, #ffffff14, transparent 55%),
+        color-mix(in srgb, var(--theme) 74%, transparent);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      backdrop-filter: blur(20px) saturate(155%);
+      border-bottom-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      box-shadow: inset 0 1px #ffffff1a, 0 4px 20px #09142a0a;
+    }
+  }
+}
 .nav {
   align-items: center;
   line-height: 1.3;
