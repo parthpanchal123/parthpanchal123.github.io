@@ -9,10 +9,13 @@
   const dialog = find('dialog');
   const enlarged = find('dialog img');
   const page = find('.verso');
+  const toggle = find('.sheet-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
+  let sheet = false;
 
   function center(smooth) {
+    if (sheet) return;
     const item = items[current];
     reel.scrollTo({
       left: item.offsetLeft - (reel.clientWidth - item.offsetWidth) / 2,
@@ -30,7 +33,7 @@
     item.setAttribute('aria-current', 'true');
     work.style.viewTransitionName = 'artwork-' + CSS.escape(item.dataset.id);
     work.alt = item.title;
-    work.src = source;
+    if (!sheet) work.src = source;
     if (dialog.open) {
       enlarged.alt = item.title;
       enlarged.src = source;
@@ -50,7 +53,7 @@
     center(direction !== 0);
     if (direction) history.replaceState(null, '', '#' + item.dataset.id);
     const target = dialog.open ? enlarged : work;
-    if (!reduced.matches && direction && target.animate) {
+    if ((!sheet || dialog.open) && !reduced.matches && direction && target.animate) {
       const transform = page && !dialog.open
         ? 'perspective(950px) rotateY(' + (-direction * 38) + 'deg)'
         : 'translateX(' + (direction * 36) + 'px)';
@@ -61,12 +64,42 @@
   }
 
   function fromHash() {
+    if (sheet && location.hash) setSheet(false);
     const initial = !page && matchMedia('(max-width: 740px)').matches ? 'IMG_8377' : '';
     const id = location.hash.slice(1) || initial;
     show(Math.max(0, items.findIndex(item => item.dataset.id === id)));
   }
   stage.hidden = false;
   root.classList.add('ready');
+  function setSheet(enabled) {
+    sheet = enabled;
+    root.classList.toggle('sheet', sheet);
+    toggle.querySelector('span').textContent = sheet ? 'Single view' : 'All ' + items.length + ' photos';
+    toggle.querySelector('path').setAttribute('d', sheet ? 'M0 1h16v14H0zm2 2v10h12V3z' : gridIcon);
+    if (sheet) {
+      for (const item of items) {
+        const image = item.firstElementChild;
+        image.loading = 'lazy';
+        image.src = image.dataset.print;
+      }
+    } else if (current >= 0) {
+      work.src = items[current].dataset.source;
+      center(false);
+    }
+  }
+  const gridIcon = toggle?.querySelector('path').getAttribute('d');
+  if (toggle) {
+    toggle.hidden = false;
+    try {
+      if (!location.hash && localStorage.getItem('photo-view') === 'sheet') setSheet(true);
+    } catch { /* Storage can be disabled in private browsing. */ }
+    toggle.onclick = () => {
+      setSheet(!sheet);
+      history.replaceState(null, '', sheet ? location.pathname + location.search : '#' + items[current].dataset.id);
+      try { localStorage.setItem('photo-view', sheet ? 'sheet' : 'single'); } catch {}
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+  }
   fromHash();
   window.addEventListener('hashchange', fromHash);
   window.addEventListener('resize', () => center(false));
@@ -76,12 +109,14 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       show(i, Math.sign(i - current));
+      if (sheet) expand(event);
     });
   });
   root.querySelectorAll('.back,.forward').forEach(button => {
     button.onclick = () => step(button.matches('.back') ? -1 : 1);
   });
   document.addEventListener('keydown', event => {
+    if (sheet && !dialog.open) return;
     if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey ||
         event.target.closest('input,textarea,[contenteditable],ninja-keys')) return;
     if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
@@ -114,10 +149,14 @@
 
   function expand(event) {
     event.preventDefault();
-    enlarged.src = work.src;
+    enlarged.src = items[current].dataset.source;
     enlarged.alt = work.alt;
+    if (sheet) history.replaceState(null, '', '#' + items[current].dataset.id);
     dialog.showModal();
   }
+  dialog.onclose = () => {
+    if (sheet) history.replaceState(null, '', location.pathname + location.search);
+  };
   find('.work').onclick = find('.expand-work').onclick = expand;
   find('.dismiss').onclick = () => dialog.close();
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
