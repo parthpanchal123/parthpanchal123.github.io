@@ -1,0 +1,22 @@
+{{ $tags := .Params.tags | default slice }}
+{{ $topics := slice }}
+{{ if or (in (lower .Title) "write your own") (in (lower .Title) "building") }}
+  {{ $topics = $topics | append "build" }}
+{{ end }}
+{{ if and (in $tags "java") (intersect $tags (slice "concurrency" "system-design" "data-structures")) }}
+  {{ $topics = $topics | append "systems" }}
+{{ end }}
+{{ if intersect $tags (slice "production" "performance" "tips") }}
+  {{ $topics = $topics | append "production" }}
+{{ end }}
+<article class="writing" data-topics="{{ delimit $topics " " }}">
+  <a href="{{ .RelPermalink }}">
+    {{ partial "diagram.html" $tags }}
+    <div>
+      <div class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> · {{ .ReadingTime }} min read</div>
+      <h2>{{ .LinkTitle }}</h2>
+      <p>{{ .Description | default .Summary | plainify }}</p>
+    </div>
+    <span aria-hidden="true">↗</span>
+  </a>
+</article>

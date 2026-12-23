@@ -1,0 +1,40 @@
+{{ $prints := slice
+  (dict "file" "IMG_8377.jpg" "alt" "Sunlight on a snowy mountain ridge")
+  (dict "file" "IMG_0304.jpg" "alt" "Traffic in the late afternoon light")
+  (dict "file" "IMG_7185.jpg" "alt" "A red train passing in a blur")
+  (dict "file" "IMG_4029.jpg" "alt" "A quiet tree-lined road")
+  (dict "file" "IMG_3828.jpg" "alt" "City skyline at sunset")
+}}
+<figure class="prints" aria-label="Selected photographs">
+  <a class="stack" href="/gallery/" title="Browse photography">
+    {{ range $i, $print := $prints }}
+      {{ with (site.GetPage "/gallery").Resources.GetMatch .file }}
+        {{ $photo := .Fill "720x520 center webp q85" }}
+        <img src="{{ $photo.RelPermalink }}" width="720" height="520" alt="{{ $print.alt }}" {{ if $i }}aria-hidden="true"{{ end }}>
+      {{ end }}
+    {{ end }}
+  </a>
+  <figcaption>
+    <button aria-label="Previous photograph" hidden>←</button>
+    <a href="/gallery/">Photography</a>
+    <span aria-live="polite" class="screen-reader-only"></span>
+    <button aria-label="Next photograph" hidden>→</button>
+  </figcaption>
+</figure>
+<script>
+  (() => {
+    const stack = document.querySelector('.stack');
+    if (stack.children.length < 2) return;
+    const [prev, next] = document.querySelectorAll('.prints button');
+    prev.hidden = next.hidden = false;
+    function rotate(forward) {
+      stack.firstElementChild.setAttribute('aria-hidden', 'true');
+      if (forward) stack.append(stack.firstElementChild);
+      else stack.prepend(stack.lastElementChild);
+      stack.firstElementChild.removeAttribute('aria-hidden');
+      document.querySelector('.prints span').textContent = stack.firstElementChild.alt;
+    }
+    prev.onclick = () => rotate(false);
+    next.onclick = () => rotate(true);
+  })();
+</script>

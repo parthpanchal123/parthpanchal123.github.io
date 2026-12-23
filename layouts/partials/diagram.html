@@ -1,0 +1,28 @@
+<svg class="diagram" aria-hidden="true" viewBox="0 0 160 106" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  {{ if in . "data-structures" }}
+    <path d="M80 22Q35 24 35 56M80 22V56M80 22Q125 24 125 56" stroke-dasharray="3 4"/>
+    <circle cx="80" cy="22" r="7" fill="currentColor"/>
+    {{ range $i := seq 0 6 }}
+      <g transform="translate({{ add 27 (mul 15 $i) }} 58)">
+        {{ if in (slice 0 3 6) $i }}<rect width="16" height="21" fill="currentColor"/><path stroke="var(--wash)" d="M8 7v7"/>
+        {{ else }}<rect width="16" height="21"/><ellipse cx="8" cy="10.5" rx="2.5" ry="4"/>{{ end }}
+      </g>
+    {{ end }}
+  {{ else if in . "production" }}
+    <path d="M38 78a46 46 0 1 1 84 0M47 73a36 36 0 1 1 66 0M80 14v9M34 60h10M116 60h10M48 28l7 7M112 28l-7 7"/>
+    <path d="M76 56l28-13-20 21z" fill="currentColor"/>
+    <circle cx="80" cy="60" r="6" fill="currentColor"/>
+    <path d="M65 82h30M73 88h14"/>
+  {{ else if in . "spring-framework" }}
+    {{ range slice 2 1 0 }}
+    <g transform="translate(0 {{ mul 14 . }})"><path d="M80 17l42 16-42 16-42-16z" fill="var(--wash)"/></g>
+    {{ end }}
+    <path d="M38 33v28M122 33v28M80 49v28" stroke-dasharray="3 4"/>
+  {{ else if in . "circuit-breaker" }}
+    <path d="M24 60h32m48 0h32M61 56l38-30M80 72v10M75 77h10"/>
+    <circle cx="60" cy="60" r="4"/><circle cx="100" cy="60" r="4"/>
+  {{ else }}
+    <path d="M26 53h36m-10 0q20 0 20-20t20-10h10M52 53q20 0 20 20t20 10h10M62 53h40"/>
+    {{ range slice 23 53 83 }}<circle cx="112" cy="{{ . }}" r="10" fill="var(--wash)"/>{{ end }}
+  {{ end }}
+</svg>

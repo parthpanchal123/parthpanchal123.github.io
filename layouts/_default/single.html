@@ -40,6 +40,14 @@
   {{- if .Content }}
   {{- if $hasToc }}
   <div class="post-reading-grid">
+    <aside class="post-reading-sidebar" aria-label="Article table of contents">
+      <details class="article-toc" open>
+        <summary class="article-toc__title">On this page</summary>
+        <div class="article-toc__inner">
+          {{- .TableOfContents -}}
+        </div>
+      </details>
+    </aside>
     <div class="post-reading-main">
       <div class="post-content">
         {{- if not (.Param "disableAnchoredHeadings") }}
@@ -47,14 +55,6 @@
         {{- else }}{{ .Content }}{{ end }}
       </div>
     </div>
-    <aside class="post-reading-sidebar" aria-label="Article table of contents">
-      <nav class="article-toc" aria-labelledby="article-toc-title">
-        <p id="article-toc-title" class="article-toc__title">On this page</p>
-        <div class="article-toc__inner">
-          {{- .TableOfContents -}}
-        </div>
-      </nav>
-    </aside>
   </div>
   {{- else }}
   <div class="post-content">

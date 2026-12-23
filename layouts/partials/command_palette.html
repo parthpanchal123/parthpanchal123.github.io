@@ -132,6 +132,7 @@
       // Intercept clicks on the Search menu item to open the palette instead
       document.querySelectorAll('a[href="/search/"]').forEach(el => {
           el.addEventListener('click', (e) => {
+              if (typeof ninja.open !== "function" || e.ctrlKey || e.metaKey || e.shiftKey) return;
               e.preventDefault();
               ninja.open();
           });
