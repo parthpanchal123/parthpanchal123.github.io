@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{ $page := . }}
+{{ $tracks := .Params.covers | default slice }}
+{{ $preview := and hugo.IsServer (not $tracks) }}
+{{ if $preview }}
+  {{ $tracks = slice
+    (dict "title" "First light" "audio" "ridge.mp3" "photo" "IMG_8377.jpg")
+    (dict "title" "After sundown" "audio" "dusk.mp3" "photo" "IMG_3828.jpg")
+  }}
+{{ end }}
+{{ $gallery := (site.GetPage "/gallery").Resources }}
+{{ $default := ($gallery.GetMatch "IMG_8377.jpg").Fill "600x600 center webp q85" }}
+<section class="room" aria-labelledby="room-title">
+  <header>
+    <h1 id="room-title">Listening <em>Room</em></h1>
+    {{ if $tracks }}<button class="read-along" hidden>Read while listening ↗</button>{{ end }}
+  </header>
+  <div class="deck" style="--sleeve: url('{{ $default.RelPermalink }}')">
+    <div class="turntable" aria-hidden="true">
+      <div class="vinyl"><img src="{{ $default.RelPermalink }}" alt=""><i></i></div>
+      <div class="tonearm"><i></i></div>
+    </div>
+    <div class="now-playing">
+      <small>{{ if $preview }}Local preview{{ else }}Covers by Parth Panchal{{ end }}</small>
+      <h2 aria-live="polite">{{ if $tracks }}{{ (index $tracks 0).title }}{{ else }}Coming soon{{ end }}</h2>
+      <p class="track-info">{{ if not $tracks }}I’ll share my first singing cover here soon.{{ end }}</p>
+      <a class="reel-link" hidden target="_blank" rel="noopener">Watch on Instagram ↗</a>
+      {{ if $tracks }}
+      <div class="transport" hidden>
+        <canvas aria-hidden="true" width="840" height="100"></canvas>
+        <input type="range" aria-label="Seek" min="0" value="0" step="0.1" max="1" disabled>
+        <div class="timing"><span>0:00</span><span>–:––</span></div>
+        <div class="controls">
+          <button data-step="-1" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>
+          <button class="listen" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button>
+          <button data-step="1" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
+        </div>
+      </div>
+      <p class="play-error" role="status"></p>
+      {{ end }}
+    </div>
+  </div>
+  <audio preload="metadata"></audio>
+  {{ if $tracks }}
+  <div class="track-head">
+    <h2>{{ if $preview }}Sound checks{{ else }}Covers{{ end }}</h2>
+    {{ if hugo.IsServer }}
+      <button class="pick-files" hidden>+ Preview audio</button>
+      <input type="file" hidden multiple accept="audio/*">
+    {{ end }}
+  </div>
+  <div class="track-list">
+    {{ range $tracks }}
+      {{ $audio := $page.Resources.GetMatch .audio }}
+      {{ $art := $default }}
+      {{ if $preview }}
+        {{ $audio = resources.Get (printf "soundcheck/%s" .audio) }}
+        {{ $art = ($gallery.GetMatch .photo).Fill "600x600 center webp q85" }}
+      {{ else }}
+        {{ with .artwork }}{{ $art = ($page.Resources.GetMatch .).Fill "600x600 center webp q85" }}{{ end }}
+      {{ end }}
+      {{ if not $audio }}{{ errorf "Missing recording in content/music: %s" .audio }}{{ end }}
+      <a class="track" href="{{ $audio.RelPermalink }}" data-reel="{{ .reel | default "" }}">
+        <img src="{{ $art.RelPermalink }}" width="52" height="52" alt="">
+        <span><strong>{{ .title }}</strong><small>{{ if $preview }}Instrumental demo{{ else }}{{ with .artist }}Originally by {{ . }}{{ end }}{{ with .language }} · {{ . }}{{ end }}{{ with .recorded }} · {{ time.Format "2 Jan 2006" . }}{{ end }}{{ end }}</small></span>
+        <i aria-hidden="true">▶</i>
+      </a>
+    {{ end }}
+  </div>
+  {{ if hugo.IsServer }}<p class="preview-note">Local preview only. Files you select stay in this tab and disappear on refresh.</p>{{ end }}
+  <dialog class="reader" aria-label="Read while listening">
+    <div class="mini">
+      <button class="mini-toggle">Play</button>
+      <strong></strong>
+      <button class="leave-reader">Back to music</button>
+    </div>
+    <iframe title="Blog articles" data-blog="/blog/"></iframe>
+  </dialog>
+</section>
+{{ $script := resources.Get "js/music.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
+{{ end }}

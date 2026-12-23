@@ -214,13 +214,13 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
   .article-toc { background: var(--wash); padding: 14px; border-radius: 8px; }
   .article-toc:not([open]) summary { margin: 0; }
 }
-@media (max-width: 800px) {
+@media (max-width: 880px) {
   :root { --header-height: 104px; }
   .nav { padding-top: 6px; }
   .tools { border: none; padding: 0; }
   #menu { order: 3; width: 100%; justify-content: space-between; margin: 0; }
   #menu li + li { margin: 0; }
-  #menu a { font-size: clamp(13px,3.6vw,16px); }
+  #menu a { font-size: clamp(12px,3.5vw,16px); }
   .intro { padding: 38px 0; }
 }
 @media (max-width: 660px) {
