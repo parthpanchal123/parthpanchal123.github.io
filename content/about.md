@@ -1,27 +1,13 @@
 ---
-title: "About Parth"
-layout: "about"
-date: 2026-01-10
-draft: false
-description: "Hi! I am Parth Panchal. I am a software engineer, artist, and photographer. Explore my technical blog, art sketches, and photography portfolio."
-hideMeta: true
-showTOC: false
-showBreadCrumbs: false
+title: "About Parth Panchal"
+layout: about
+description: "Meet Parth Panchal, a software engineer who writes about building software, takes photographs, sketches, and records singing covers."
+portrait: "/images/profile.png"
 comments: false
-bodyClass: "about"
-showShareButtons: false
 ---
 
-{{< about src="/images/profile.png" >}}
+I’m a software engineer. When I want to understand how something works, I try to build a small version of it. On [my blog](/blog/), you can try some of those experiments yourself.
 
-### Hi, I'm Parth!
+My [photographs](/gallery/) range from city streets at dusk to sunlight on snowy peaks. In my [sketchbook](/sketches/), you’ll find pencil drawings alongside digital illustrations.
 
-Thanks for stopping by! This website is my personal blog where I:
-
-- Document [**_tech_**](/blog/) that interests me.
-- Create [**_sketches_**](/sketches/) that bring ideas to life.
-- Freeze [**_moments_**](/gallery/) worth remembering.
-
-{{< /about >}}
-
----
+I also sing. You’ll find my covers of *Pee Loon*, *Faasle*, and more in the [Listening Room](/music/), with links to the performances on Instagram.
