@@ -1,4 +1,5 @@
 ---
+playground: circuit-breaker
 date: "2026-01-09T22:51:59+05:30"
 draft: false
 title: "Write your own Circuit Breaker in Java🔌⛓️‍💥"

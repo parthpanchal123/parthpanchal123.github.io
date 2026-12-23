@@ -28,6 +28,7 @@
     const item = items[current];
     const source = item.dataset.source;
     item.setAttribute('aria-current', 'true');
+    work.style.viewTransitionName = 'artwork-' + CSS.escape(item.dataset.id);
     work.alt = item.title;
     work.src = source;
     if (dialog.open) {

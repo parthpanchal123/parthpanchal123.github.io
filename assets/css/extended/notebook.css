@@ -217,7 +217,7 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
   .prints { width: min(68%,260px); align-self: center; }
   .prints figcaption { margin-top: 30px; }
   .writing a { grid-template-columns: 1fr 82px; gap: 12px; padding: 20px 0; }
-  .diagram { grid-area: 1 / 2; }
+  .post-symbol { grid-area: 1 / 2; }
   .writing p, .writing span { display: none; }
   .byline { font-size: 12px; }
   .writing h2 { font-size: 19px; }

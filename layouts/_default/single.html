@@ -9,6 +9,9 @@
 <article class="post-single">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
+    {{ if eq .Section "blog" }}
+      <div class="post-symbol" style="view-transition-name: post-{{ .File.ContentBaseName }}">{{ partial "diagram.html" .Params.tags }}</div>
+    {{ end }}
     <h1 class="post-title entry-hint-parent">
       {{ .Title }}
       {{- if .Draft }}
@@ -35,9 +38,13 @@
     {{- end }}
   </header>
 
+  {{ if .Params.playground }}{{ partial "playground.html" . }}{{ end }}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{ $foldCover := and .Params.playground .Params.cover.image (not $isHidden) }}
+  {{ if $foldCover }}<details class="lab-cover"><summary>View cover illustration</summary>{{ end }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
 
+  {{ if $foldCover }}</details>{{ end }}
   {{- $headers := findRE "<h[1-6].*?>(.|\n])+?</h[1-6]>" .Content -}}
   {{- $hasToc := and (.Param "ShowToc") (ge (len $headers) 1) -}}
 

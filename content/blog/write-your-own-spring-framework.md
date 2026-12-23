@@ -1,4 +1,5 @@
 ---
+playground: spring
 date: "2026-01-17T14:36:57+05:30"
 draft: false
 title: "Write your own Spring Framework ♨️"

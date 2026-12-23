@@ -1,0 +1,34 @@
+<section class="lab" id="playground" data-lab="{{ .Params.playground }}" hidden aria-labelledby="lab-title">
+  <header>
+    <h2 id="lab-title">{{ .Params.playground | humanize }} playground</h2>
+    <button type="button" class="restart">Reset</button>
+  </header>
+  {{ if eq .Params.playground "bloom-filter" }}
+    <p>Add <strong>chai</strong>, then check <strong>code</strong>. See how three hashes can produce a false positive in just 24 bits.</p>
+    <div class="bits" aria-label="Bit array, starting at index zero"></div>
+    <form>
+      <input aria-label="Word to hash" value="chai" maxlength="64" required autocomplete="off">
+      <button>Add word</button>
+      <button name="check">Check</button>
+    </form>
+  {{ else if eq .Params.playground "thread-pool" }}
+    <p>Send a burst of eight tasks. Two run, five wait, and the last submission blocks until a slot opens.</p>
+    <div class="workers"><span></span><span></span></div>
+    <div class="queue" aria-label="Waiting tasks"></div>
+    <div class="lab-actions"><button>Submit task</button><button>Send 8 tasks</button></div>
+  {{ else if eq .Params.playground "circuit-breaker" }}
+    <p>Fail five calls within ten seconds. After five seconds of fallback, send a probe to test recovery.</p>
+    <div class="states"><span>Closed</span><span>Open</span><span>Half-open</span></div>
+    <div class="lab-actions"><button>Fail call</button><button>Pass call</button></div>
+  {{ else if eq .Params.playground "spring" }}
+    <p>Request a SmartBulb twice. Compare the instance IDs and see which PowerGrid gets injected.</p>
+    <div class="beans"><span>getBean()</span><span>SmartBulb</span><span>PowerGrid</span></div>
+    <div class="lab-actions">
+      <button>Get bulb</button>
+      <label>Bulb scope <select><option>Prototype</option><option>Singleton</option></select></label>
+    </div>
+  {{ end }}
+  <output aria-live="polite"></output>
+</section>
+{{ $lab := resources.Get "js/playground.js" | minify | fingerprint }}
+<script defer src="{{ $lab.RelPermalink }}"></script>

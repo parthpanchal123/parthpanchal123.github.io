@@ -10,7 +10,7 @@
     {{ range $i, $print := $prints }}
       {{ with (site.GetPage "/gallery").Resources.GetMatch .file }}
         {{ $photo := .Fill "720x520 center webp q85" }}
-        <img data-id="{{ path.BaseName .Name }}" src="{{ $photo.RelPermalink }}" width="720" height="520" alt="{{ $print.alt }}" {{ if $i }}aria-hidden="true"{{ end }}>
+        <img style="--print-name: artwork-{{ path.BaseName .Name }}" data-id="{{ path.BaseName .Name }}" src="{{ $photo.RelPermalink }}" width="720" height="520" alt="{{ $print.alt }}" {{ if $i }}aria-hidden="true"{{ end }}>
       {{ end }}
     {{ end }}
   </a>

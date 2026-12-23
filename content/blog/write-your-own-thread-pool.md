@@ -1,4 +1,5 @@
 ---
+playground: thread-pool
 date: "2026-01-09T22:51:59+05:30"
 draft: false
 title: "Write your own Thread Pool in Java 🧵"

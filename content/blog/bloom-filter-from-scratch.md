@@ -1,4 +1,5 @@
 ---
+playground: bloom-filter
 title: "From ‘Definitely Not’ to ‘Maybe’: Building a Bloom Filter in Java"
 date: 2026-03-28
 tags: ["java", "data-structures", "algorithms", "system-design"]

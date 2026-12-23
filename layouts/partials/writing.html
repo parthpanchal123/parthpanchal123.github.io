@@ -11,9 +11,9 @@
 {{ end }}
 <article class="writing" data-topics="{{ delimit $topics " " }}">
   <a href="{{ .RelPermalink }}">
-    {{ partial "diagram.html" $tags }}
+    <div class="post-symbol" style="view-transition-name: post-{{ .File.ContentBaseName }}">{{ partial "diagram.html" $tags }}</div>
     <div>
-      <div class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> · {{ .ReadingTime }} min read</div>
+      <div class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> · {{ .ReadingTime }} min read{{ if .Params.playground }} <b>Interactive</b>{{ end }}</div>
       <h2>{{ .LinkTitle }}</h2>
       <p>{{ .Description | default .Summary | plainify }}</p>
     </div>
