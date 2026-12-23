@@ -105,7 +105,12 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
 .stack img:nth-child(2) { z-index: 2; transform: translate(-16%,-3%) rotate(-11deg); }
 .stack img:nth-child(3) { transform: translate(15%,1%) rotate(13deg); }
 .stack img:nth-child(n+4) { display: none; }
-.stack:hover img:first-child { transform: translateY(-5px) rotate(1deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stack:hover img:first-child {
+    transform: perspective(700px) var(--tilt, rotateX(0deg)) translateY(-6px) rotate(1deg);
+    transition-duration: .16s;
+  }
+}
 .prints figcaption {
   display: flex;
   justify-content: center;
@@ -188,4 +193,53 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The prints settle first, then the underline finishes the signature. */
+@media (prefers-reduced-motion: no-preference) {
+  .stack:not([data-direction]) img {
+    animation: fan-out .85s cubic-bezier(.2,.85,.25,1.16) backwards;
+  }
+  .intro em path {
+    stroke-dasharray: 1;
+    animation: sign .68s .38s ease-in-out backwards;
+  }
+  .stack[data-direction="next"] { --deal-x: 18%; --deal-angle: 10deg; }
+  .stack[data-direction="previous"] { --deal-x: -18%; --deal-angle: -10deg; }
+  .stack[data-direction] img:first-child {
+    animation: deal .48s cubic-bezier(.2,.85,.25,1.12);
+  }
+
+  .writing span, .diagram path, .diagram .worker {
+    transition: transform .4s cubic-bezier(.2,.85,.25,1.2), fill .3s;
+  }
+  .needle { transform-origin: 80px 60px; }
+  .switch-arm { transform-origin: 60px 60px; }
+  .writing a:is(:hover,:focus-visible) span { transform: translate(3px,-3px); }
+  .writing a:is(:hover,:focus-visible) .hash-lines { animation: hash-flow .8s ease-out; }
+  .writing a:is(:hover,:focus-visible) .needle { animation: rev .85s ease-in-out; }
+  .writing a:is(:hover,:focus-visible) .layer-0 { transform: translateY(-8px); }
+  .writing a:is(:hover,:focus-visible) .layer-2 { transform: translateY(8px); }
+  .writing a:is(:hover,:focus-visible) .switch-arm { transform: rotate(33deg); }
+  .writing a:is(:hover,:focus-visible) .worker { fill: currentColor; }
+  .worker:nth-of-type(2) { transition-delay: .1s; }
+  .worker:nth-of-type(3) { transition-delay: .2s; }
+}
+@keyframes sign {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fan-out {
+  from { transform: translateY(8px) rotate(-3deg) scale(.94); }
+}
+@keyframes deal {
+  from { translate: var(--deal-x) -8%; rotate: var(--deal-angle); opacity: .25; }
+  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+@keyframes hash-flow {
+  to { stroke-dashoffset: -35; }
+}
+@keyframes rev {
+  30% { transform: rotate(-105deg); }
+  75% { transform: rotate(20deg); }
 }

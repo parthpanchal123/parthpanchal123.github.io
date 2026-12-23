@@ -28,6 +28,7 @@
     const [prev, next] = document.querySelectorAll('.prints button');
     prev.hidden = next.hidden = false;
     function rotate(forward) {
+      stack.dataset.direction = forward ? 'next' : 'previous';
       stack.firstElementChild.setAttribute('aria-hidden', 'true');
       if (forward) stack.append(stack.firstElementChild);
       else stack.prepend(stack.lastElementChild);
@@ -36,5 +37,29 @@
     }
     prev.onclick = () => rotate(false);
     next.onclick = () => rotate(true);
+
+    const tilt = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+    stack.addEventListener('pointermove', event => {
+      if (!tilt.matches || event.pointerType !== 'mouse') return;
+      const bounds = stack.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      stack.style.setProperty('--tilt', 'rotateX(' + (-12 * y) + 'deg) rotateY(' + (14 * x) + 'deg)');
+    });
+    stack.addEventListener('pointerleave', () => stack.style.removeProperty('--tilt'));
+
+    let start;
+    stack.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    stack.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < Math.max(42, Math.abs(dy) * 1.5)) return;
+      event.preventDefault();
+      rotate(dx < 0);
+    }, { passive: false });
   })();
 </script>
