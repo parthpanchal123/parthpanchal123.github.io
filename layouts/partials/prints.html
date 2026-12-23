@@ -6,11 +6,11 @@
   (dict "file" "IMG_3828.jpg" "alt" "City skyline at sunset")
 }}
 <figure class="prints" aria-label="Selected photographs">
-  <a class="stack" href="/gallery/" title="Browse photography">
+  <a class="stack" href="/gallery/#{{ path.BaseName (index $prints 0).file }}" title="Browse photography">
     {{ range $i, $print := $prints }}
       {{ with (site.GetPage "/gallery").Resources.GetMatch .file }}
         {{ $photo := .Fill "720x520 center webp q85" }}
-        <img src="{{ $photo.RelPermalink }}" width="720" height="520" alt="{{ $print.alt }}" {{ if $i }}aria-hidden="true"{{ end }}>
+        <img data-id="{{ path.BaseName .Name }}" src="{{ $photo.RelPermalink }}" width="720" height="520" alt="{{ $print.alt }}" {{ if $i }}aria-hidden="true"{{ end }}>
       {{ end }}
     {{ end }}
   </a>
@@ -33,6 +33,7 @@
       if (forward) stack.append(stack.firstElementChild);
       else stack.prepend(stack.lastElementChild);
       stack.firstElementChild.removeAttribute('aria-hidden');
+      stack.hash = stack.firstElementChild.dataset.id;
       document.querySelector('.prints span').textContent = stack.firstElementChild.alt;
     }
     prev.onclick = () => rotate(false);

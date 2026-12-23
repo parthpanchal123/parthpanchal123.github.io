@@ -24,7 +24,7 @@
     {{ range slice "IMG_2078.jpg" "IMG_5767.jpeg" "1725786809690.jpg" "Zen.jpg" }}
       {{ with (site.GetPage "/sketches").Resources.GetMatch . }}
         {{ $thumb := .Fill "480x400 webp" }}
-        <a href="/sketches/" aria-label="Browse sketches"><img src="{{ $thumb.RelPermalink }}" width="480" height="400" alt="" loading="lazy"></a>
+        <a href="/sketches/#{{ path.BaseName .Name }}" aria-label="{{ index site.Data.captions (path.BaseName .Name) }}"><img src="{{ $thumb.RelPermalink }}" width="480" height="400" alt="" loading="lazy"></a>
       {{ end }}
     {{ end }}
   </div>

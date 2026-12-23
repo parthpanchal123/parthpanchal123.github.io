@@ -1,5 +1,9 @@
 {{- define "main" }}
 
+{{ if .HasShortcode "gallery" }}
+  {{ .Content }}
+  {{ if .Param "comments" }}<div class="exhibit-comments">{{ partial "comments.html" . }}</div>{{ end }}
+{{ else }}
 {{- partial "reading_progress.html" . -}}
 
 <article class="post-single">
@@ -88,5 +92,6 @@
   {{- partial "comments.html" . }}
   {{- end }}
 </article>
+{{ end }}
 
 {{- end }}{{/* end main */}}

@@ -168,8 +168,26 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
 }
 .writing span { color: var(--secondary); font-size: 24px; }
 .writing + .section-heading { margin-top: 32px; }
-.sketchbook { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 40px; }
-.sketchbook img { width: 100%; height: auto; border-radius: 10px; }
+.sketchbook {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 60px;
+  padding: 0 6%;
+}
+.sketchbook a {
+  flex: 0 0 29%;
+  margin: 0 -1.5%;
+  padding: clamp(4px, .8vw, 10px);
+  background: white;
+  box-shadow: 0 4px 15px #0c19332b;
+  transform: rotate(-7deg);
+  transition: transform .3s;
+}
+.sketchbook img { width: 100%; height: auto; }
+.sketchbook a:nth-child(2) { transform: rotate(4deg) translateY(-6%); }
+.sketchbook a:nth-child(3) { transform: rotate(-3deg); }
+.sketchbook a:nth-child(4) { transform: rotate(7deg) translateY(-3%); }
+.sketchbook a:is(:hover,:focus-visible) { transform: translateY(-10%) scale(1.06); z-index: 1; }
 .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
 .filters button { padding: 9px 15px; font-size: 15px; border-radius: 24px; border: 1px solid var(--border); font-weight: 600; }
 .filters button:hover { border-color: var(--accent); }
@@ -203,7 +221,8 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
   .writing p, .writing span { display: none; }
   .byline { font-size: 12px; }
   .writing h2 { font-size: 19px; }
-  .sketchbook { grid-template-columns: 1fr 1fr; }
+  .sketchbook { flex-wrap: wrap; }
+  .sketchbook a { flex-basis: 51%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
