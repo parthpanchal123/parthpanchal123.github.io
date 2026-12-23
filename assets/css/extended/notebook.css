@@ -4,6 +4,12 @@
   font-weight: 300 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
   --theme: #fcfcfa;
   --primary: #192337;
@@ -77,7 +83,15 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
 .intro h1 { font-size: clamp(52px,6.4vw,82px); line-height: 1.1; letter-spacing: -.065em; }
 .intro em { position: relative; font: italic 1.06em Georgia, serif; color: var(--accent); }
 .intro em svg { position: absolute; width: 105%; left: 0; bottom: -4px; }
-.intro p { margin: 26px 0 16px; max-width: 455px; font-size: clamp(18px,1.6vw,21px); line-height: 1.65; color: var(--content); }
+.intro p {
+  margin: 26px 0 16px;
+  max-width: 470px;
+  font: 380 clamp(19px, 1.65vw, 22px)/1.55 "Fraunces", Georgia, serif;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  color: var(--content);
+}
+.intro p a { font-weight: 500; text-decoration-thickness: 1px; }
 .intro p a, .post-content p a {
   color: var(--accent);
   text-decoration: underline;
