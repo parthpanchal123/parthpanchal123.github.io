@@ -55,10 +55,9 @@
       {{ $art := $default }}
       {{ if $preview }}
         {{ $audio = resources.Get (printf "soundcheck/%s" .audio) }}
-        {{ $art = ($gallery.GetMatch .photo).Fill "600x600 center webp q85" }}
-      {{ else }}
-        {{ with .artwork }}{{ $art = ($page.Resources.GetMatch .).Fill "600x600 center webp q85" }}{{ end }}
       {{ end }}
+      {{ with .photo }}{{ $art = ($gallery.GetMatch .).Fill "600x600 center webp q85" }}{{ end }}
+      {{ with .artwork }}{{ $art = ($page.Resources.GetMatch .).Fill "600x600 center webp q85" }}{{ end }}
       {{ if not $audio }}{{ errorf "Missing recording in content/music: %s" .audio }}{{ end }}
       <a class="track" href="{{ $audio.RelPermalink }}" data-reel="{{ .reel | default "" }}">
         <img src="{{ $art.RelPermalink }}" width="52" height="52" alt="">
