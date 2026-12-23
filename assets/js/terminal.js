@@ -45,7 +45,7 @@
   function execute(command) {
     switch (command) {
       case 'help':
-        return print('whoami · ls posts · open <slug> · gallery --random · sketches · coffee · clear · exit');
+        return print('whoami · ls posts · open <slug> · gallery --random · sketches · music · coffee · clear · exit');
       case 'whoami':
         return print('Parth Panchal · Software engineer, photographer and artist.');
       case 'ls':
@@ -60,6 +60,7 @@
       case 'gallery': return visit('/gallery/');
       case 'gallery --random':
         return visit(photos.length ? photos[Math.floor(Math.random() * photos.length)].href : '/gallery/');
+      case 'music': return visit('/music/');
       case 'sketches': return visit('/sketches/');
       case 'coffee': return print('  ( ( (\n  |   |]  Java brewed. Two workers ready.\n  └───┘');
       case 'clear': return log.replaceChildren();
