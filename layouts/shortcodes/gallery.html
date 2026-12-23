@@ -8,6 +8,14 @@
 <section class="exhibit {{ if $book }}book{{ else }}cinema{{ end }}" aria-label="{{ $title }}">
   <div class="exhibit-bar">
     <h1>{{ $title }}</h1>
+    {{ if not $book }}
+    <button class="sheet-toggle" hidden>
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M0 0h7v7H0zm9 0h7v7H9zM0 9h7v7H0zm9 0h7v7H9z"/>
+      </svg>
+      <span>All {{ len $images }} photos</span>
+    </button>
+    {{ end }}
     <a class="expand-work" href="{{ (index $images 0).RelPermalink }}" aria-label="Expand artwork" title="Expand artwork">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
     </a>
@@ -34,7 +42,9 @@
       {{ $thumb := .Fill "156x156 webp q78" }}
       {{ $full := .Fit "2000x1800 webp q88" }}
       <a href="{{ .RelPermalink }}" data-id="{{ $id }}" data-source="{{ $full.RelPermalink }}" title="{{ $name }}">
-        <img src="{{ $thumb.RelPermalink }}" alt="{{ $name }}" width="78" height="78">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $name }}" width="78" height="78"
+          {{ if not $book }}data-print="{{ ($full.Fill "480x480 center webp q82").RelPermalink }}"{{ end }}>
+        {{ if not $book }}<span class="frame-caption" aria-hidden="true"><b>{{ printf "%02d" (add $i 1) }}</b>{{ $name }}</span>{{ end }}
       </a>
     {{ end }}
   </nav>

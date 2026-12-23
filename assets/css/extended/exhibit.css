@@ -122,3 +122,67 @@ body:has(.exhibit dialog[open]) { overflow: hidden; }
   .legend span { font-size: 12px; }
   .exhibit .expand-work { width: 40px; height: 40px; }
 }
+
+/* The filmstrip doubles as a numbered contact sheet. */
+.sheet-toggle:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  margin-left: auto;
+  margin-right: 14px;
+  padding: 0 16px;
+  border: 1px solid #ffffff60;
+  border-radius: 24px;
+  font: 550 15px var(--display);
+}
+.sheet-toggle:hover { background: #ffffff1c; }
+.frame-caption,.sheet .stage,.sheet .legend,.sheet .expand-work,.sheet::before { display: none; }
+.exhibit.ready.sheet {
+  height: auto;
+  grid-template-rows: auto auto;
+  overflow: clip;
+  padding-bottom: 42px;
+}
+.sheet .exhibit-bar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 2;
+  background: #0d1016;
+  padding-block: 16px;
+}
+.sheet .sheet-toggle { margin-right: 0; }
+.sheet .reel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(220px,100%),1fr));
+  gap: 20px 14px;
+  align-items: start;
+  overflow: visible;
+  padding: 4px 0;
+}
+.sheet .reel a {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  opacity: 1;
+  outline-offset: 4px;
+}
+.sheet .reel img { width: 100%; height: auto; aspect-ratio: 1; background: #202633; }
+.sheet .frame-caption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding-top: 8px;
+  font: 500 15px/1.35 var(--display);
+  color: #dbe1ea;
+}
+.frame-caption b { flex: none; color: #e9c381; font: 13px Consolas,monospace; }
+.sheet .reel [aria-current] { outline: none; }
+.sheet .reel [aria-current] img { outline: 2px solid #e9c381; outline-offset: 2px; }
+.sheet .reel a:is(:focus-visible,:hover) img { outline: 2px solid white; outline-offset: 2px; }
+@media (max-width: 740px) {
+  .sheet .reel { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 10px; }
+  .sheet .frame-caption { font-size: 13px; gap: 6px; }
+  .sheet-toggle:not([hidden]) { gap: 6px; padding: 0 10px; margin-right: 6px; font-size: 13px; }
+  .cinema .exhibit-bar h1 { font-size: clamp(18px,5.5vw,24px); }
+}

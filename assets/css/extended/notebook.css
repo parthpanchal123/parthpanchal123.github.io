@@ -84,7 +84,7 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
 .article-toc__inner a:hover { color: var(--accent); }
 .tools { border-left: 1px solid var(--border); padding-left: 16px; }
 .tools a,button#theme-toggle { width: 38px; height: 38px; justify-content: center; margin: 0; }
-.main:has(.notebook,.archive) { max-width: calc(var(--nav-width) + 2 * var(--gap)); }
+.main:has(.notebook,.archive,.bio) { max-width: calc(var(--nav-width) + 2 * var(--gap)); }
 .intro {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -287,4 +287,28 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
 @keyframes rev {
   30% { transform: rotate(-105deg); }
   75% { transform: rotate(20deg); }
+}
+
+.bio {
+  grid-template-columns: 32% 1fr;
+  gap: 8%;
+  padding-block: clamp(40px, 10vh, 120px);
+}
+.bio .portrait {
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1;
+  padding: 9%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle closest-side, #ffffff15 0 1px, transparent 1px 4px),
+    conic-gradient(from 35deg, #11121b, #444853, #090a0e, #161820, #393d48, #090a0e, #11121b);
+  box-shadow: 0 12px 26px #09142a30;
+}
+.bio .portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.bio h1 { font-size: clamp(40px,5vw,64px); }
+.bio p { max-width: 54ch; text-wrap: pretty; margin: 20px 0; }
+@media (max-width: 660px) {
+  .bio { gap: 24px; padding-block: 20px; }
+  .bio .portrait { width: 136px; padding: 12px; }
 }
