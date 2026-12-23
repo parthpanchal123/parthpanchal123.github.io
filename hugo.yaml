@@ -3,6 +3,8 @@ title: "Parth's Blog"
 theme: PaperMod
 
 # --- Core Hugo Settings ---
+# Cold builds generate both thumbnails and full-size WebP images for the galleries.
+timeout: 3m
 enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
