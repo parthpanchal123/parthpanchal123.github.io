@@ -61,7 +61,7 @@
       {{ if not $audio }}{{ errorf "Missing recording in content/music: %s" .audio }}{{ end }}
       <a class="track" href="{{ $audio.RelPermalink }}" data-reel="{{ .reel | default "" }}">
         <img src="{{ $art.RelPermalink }}" width="52" height="52" alt="">
-        <span><strong>{{ .title }}</strong><small>{{ if $preview }}Instrumental demo{{ else }}{{ with .artist }}Originally by {{ . }}{{ end }}{{ with .language }} · {{ . }}{{ end }}{{ with .recorded }} · {{ time.Format "2 Jan 2006" . }}{{ end }}{{ end }}</small></span>
+        <span><strong>{{ .title }}</strong><small>{{ if $preview }}Instrumental demo{{ else }}{{ with .artist }}Originally by {{ . }}{{ else }}Cover by {{ site.Params.author }}{{ end }}{{ with .language }} · {{ . }}{{ end }}{{ with .recorded }} · {{ time.Format "2 Jan 2006" . }}{{ end }}{{ end }}</small></span>
         <i aria-hidden="true">▶</i>
       </a>
     {{ end }}
