@@ -1,0 +1,21 @@
+<dialog class="terminal" aria-label="Blog terminal">
+  <header><span>parth@blog ~</span><button aria-label="Close terminal">×</button></header>
+  <div class="transcript" role="log" tabindex="0">Type help for commands. Press Esc to close.</div>
+  <form>
+    <label for="command">parth@blog $</label>
+    <input id="command" aria-label="Command" autofocus maxlength="100" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <button aria-label="Run command">↵</button>
+  </form>
+  <template>
+    {{ range where site.RegularPages "Section" "blog" }}
+      <a data-slug="{{ .File.ContentBaseName }}" data-alias="{{ .Params.playground | default "" }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ end }}
+    {{ with site.GetPage "/gallery" }}
+      {{ range .Resources.ByType "image" }}
+        <a data-photo href="/gallery/#{{ path.BaseName .Name }}"></a>
+      {{ end }}
+    {{ end }}
+  </template>
+</dialog>
+{{ $script := resources.Get "js/terminal.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>

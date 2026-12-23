@@ -5,10 +5,9 @@ draft: false
 hideMeta: true
 showTOC: false
 showBreadCrumbs: false
-bodyClass: "gallery-page"
 summary: "A collection of my hand-drawn sketches and creative artwork."
 description: "My hand-drawn sketches and digital artwork."
 comments: true
 ---
 
-{{< gallery >}}
+{{< gallery format="book" >}}

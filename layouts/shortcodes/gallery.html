@@ -1,19 +1,50 @@
-<div class="gallery-grid">
-	{{ range .Page.Resources.ByType "image" }}
-	{{/* Process image: Resize to 600px width and convert to WebP format */}}
-	{{ $optimized := .Resize "600x webp" }}
-
-	<a class="gallery-link" href="{{ .RelPermalink }}" title="{{ .Name }}">
-		<img src="{{ $optimized.RelPermalink }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}"
-			alt="{{ .Name }}" loading="lazy">
-	</a>
-	{{ end }}
-</div>
-
-<script>
-	document.addEventListener("DOMContentLoaded", function () {
-		if (typeof LuminousGallery !== 'undefined') {
-			new LuminousGallery(document.querySelectorAll(".gallery-link"));
-		}
-	});
-</script>
+{{ $book := eq (.Get "format") "book" }}
+{{ $title := cond $book "Sketchbook" "Photography" }}
+{{ $images := .Page.Resources.ByType "image" }}
+{{ $lead := cond $book "IMG_2078.jpg" "IMG_3828.jpg" }}
+{{ with $images.GetMatch $lead }}
+  {{ $images = append (complement (slice .) $images) (slice .) }}
+{{ end }}
+<section class="exhibit {{ if $book }}book{{ else }}cinema{{ end }}" aria-label="{{ $title }}">
+  <div class="exhibit-bar">
+    <h1>{{ $title }}</h1>
+    <a class="expand-work" href="{{ (index $images 0).RelPermalink }}" aria-label="Expand artwork" title="Expand artwork">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </a>
+  </div>
+  <div class="stage" hidden>
+    <button class="back" aria-label="Previous image">←</button>
+    <div class="spread">
+      {{ if $book }}
+        <div class="verso" aria-hidden="true">
+          <span></span>
+          <div class="detail"></div>
+          <em></em>
+        </div>
+      {{ end }}
+      <button class="work" aria-label="Expand image"><img alt=""></button>
+    </div>
+    <button class="forward" aria-label="Next image">→</button>
+  </div>
+  <div class="legend" aria-live="polite" aria-atomic="true"><span></span><strong></strong></div>
+  <nav class="reel" aria-label="Choose an image">
+    {{ range $i, $image := $images }}
+      {{ $id := path.BaseName .Name }}
+      {{ $name := index site.Data.captions $id | default (printf "%s %d" $title (add $i 1)) }}
+      {{ $thumb := .Fill "156x156 webp q78" }}
+      {{ $full := .Fit "2000x1800 webp q88" }}
+      <a href="{{ .RelPermalink }}" data-id="{{ $id }}" data-source="{{ $full.RelPermalink }}" title="{{ $name }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $name }}" width="78" height="78">
+      </a>
+    {{ end }}
+  </nav>
+  <dialog aria-label="Expanded image">
+    <button class="dismiss" aria-label="Close expanded view" autofocus>×</button>
+    <button class="back" aria-label="Previous image">←</button>
+    <img alt="">
+    <button class="forward" aria-label="Next image">→</button>
+    <a target="_blank" rel="noopener">Open original ↗</a>
+  </dialog>
+</section>
+{{ $script := resources.Get "js/exhibit.js" | minify | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>

@@ -1,10 +1,17 @@
 {{- define "main" }}
 
+{{ if .HasShortcode "gallery" }}
+  {{ .Content }}
+  {{ if .Param "comments" }}<div class="exhibit-comments">{{ partial "comments.html" . }}</div>{{ end }}
+{{ else }}
 {{- partial "reading_progress.html" . -}}
 
 <article class="post-single">
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
+    {{ if eq .Section "blog" }}
+      <div class="post-symbol" style="view-transition-name: post-{{ .File.ContentBaseName }}">{{ partial "diagram.html" .Params.tags }}</div>
+    {{ end }}
     <h1 class="post-title entry-hint-parent">
       {{ .Title }}
       {{- if .Draft }}
@@ -31,15 +38,27 @@
     {{- end }}
   </header>
 
+  {{ if .Params.playground }}{{ partial "playground.html" . }}{{ end }}
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{ $foldCover := and .Params.playground .Params.cover.image (not $isHidden) }}
+  {{ if $foldCover }}<details class="lab-cover"><summary>View cover illustration</summary>{{ end }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
 
+  {{ if $foldCover }}</details>{{ end }}
   {{- $headers := findRE "<h[1-6].*?>(.|\n])+?</h[1-6]>" .Content -}}
   {{- $hasToc := and (.Param "ShowToc") (ge (len $headers) 1) -}}
 
   {{- if .Content }}
   {{- if $hasToc }}
   <div class="post-reading-grid">
+    <aside class="post-reading-sidebar" aria-label="Article table of contents">
+      <details class="article-toc" open>
+        <summary class="article-toc__title">On this page</summary>
+        <div class="article-toc__inner">
+          {{- .TableOfContents -}}
+        </div>
+      </details>
+    </aside>
     <div class="post-reading-main">
       <div class="post-content">
         {{- if not (.Param "disableAnchoredHeadings") }}
@@ -47,14 +66,6 @@
         {{- else }}{{ .Content }}{{ end }}
       </div>
     </div>
-    <aside class="post-reading-sidebar" aria-label="Article table of contents">
-      <nav class="article-toc" aria-labelledby="article-toc-title">
-        <p id="article-toc-title" class="article-toc__title">On this page</p>
-        <div class="article-toc__inner">
-          {{- .TableOfContents -}}
-        </div>
-      </nav>
-    </aside>
   </div>
   {{- else }}
   <div class="post-content">
@@ -88,5 +99,6 @@
   {{- partial "comments.html" . }}
   {{- end }}
 </article>
+{{ end }}
 
 {{- end }}{{/* end main */}}
