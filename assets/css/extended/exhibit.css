@@ -38,7 +38,7 @@
   border: 1px solid color-mix(in srgb,currentColor 38%,transparent);
   display: grid;
   place-items: center;
-  font: 25px/1 var(--display);
+  font: 25px/1 var(--body-font);
   transition: background .2s;
 }
 .exhibit :is(.back,.forward,.dismiss,.expand-work):hover { background: color-mix(in srgb,currentColor 18%,transparent); }
@@ -76,6 +76,7 @@
 .detail { width: min(62%,27svh); aspect-ratio: 1; background: center 43% / 235% auto; border-radius: 50%; }
 .legend { justify-content: center; gap: 18px; }
 .legend strong { font: 400 clamp(17px,1.6vw,25px) "Fraunces",Georgia,serif; }
+.cinema .legend strong { font: 500 clamp(17px,1.6vw,25px) var(--body-font); }
 .legend span { opacity: .8; white-space: nowrap; }
 .reel {
   position: relative;
@@ -134,7 +135,7 @@ body:has(.exhibit dialog[open]) { overflow: hidden; }
   padding: 0 16px;
   border: 1px solid #ffffff60;
   border-radius: 24px;
-  font: 550 15px var(--display);
+  font: 600 15px var(--body-font);
 }
 .sheet-toggle:hover { background: #ffffff1c; }
 .frame-caption,.sheet .stage,.sheet .legend,.sheet .expand-work,.sheet::before { display: none; }
@@ -173,7 +174,7 @@ body:has(.exhibit dialog[open]) { overflow: hidden; }
   gap: 10px;
   align-items: baseline;
   padding-top: 8px;
-  font: 500 15px/1.35 var(--display);
+  font: 500 15px/1.35 var(--body-font);
   color: #dbe1ea;
 }
 .frame-caption b { flex: none; color: #e9c381; font: 13px Consolas,monospace; }

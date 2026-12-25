@@ -1,4 +1,17 @@
 @font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
   font-family: "Space Grotesk";
   src: url("/fonts/space-grotesk.woff2") format("woff2");
   font-weight: 300 700;
@@ -21,6 +34,7 @@
   --nav-width: 1024px;
   --header-height: 76px;
   --display: "Space Grotesk", Arial, sans-serif;
+  --body-font: "DM Sans", "Segoe UI", system-ui, sans-serif;
   --fs-xs: 14px;
   --fs-sm: 16px;
   --fs-body: 18px;
@@ -40,9 +54,9 @@
 }
 body, body.list {
   background: var(--theme);
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--body-font);
 }
-h1,h2,h3,h4,.nav,.section-heading,.filters {
+h1,h2,h3,h4,.brand {
   font-family: var(--display);
   letter-spacing: -.035em;
 }
@@ -144,7 +158,7 @@ h1,h2,h3,h4,.nav,.section-heading,.filters {
   gap: 10px;
   margin-top: 40px;
   color: var(--secondary);
-  font: 500 15px var(--display);
+  font: 500 15px var(--body-font);
 }
 .prints button { font-size: 21px; width: 40px; height: 40px; border-radius: 50%; }
 .prints button:hover { background: var(--wash); color: var(--accent); }

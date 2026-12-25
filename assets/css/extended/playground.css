@@ -31,7 +31,7 @@
   border: 1px solid var(--border);
   background: var(--theme);
   color: var(--primary);
-  font: 600 16px var(--display);
+  font: 600 16px var(--body-font);
 }
 .lab input { min-width: 0; flex: 1 0 180px; font-weight: 450; }
 .lab-actions button:first-child,.lab form button:first-of-type { color: var(--theme); background: var(--accent); }
