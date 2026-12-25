@@ -55,8 +55,6 @@
     const label = playing ? 'Pause' : 'Play';
     play.setAttribute('aria-label', label);
     find('.mini-toggle').textContent = label;
-    find('.listen path').setAttribute('d', playing ? 'M5 4h5v16H5zm9 0h5v16h-5z' : 'M6 3l15 9-15 9z');
-    tracks[current].querySelector('i').textContent = playing ? 'Ⅱ' : '▶';
     draw();
   }
   function clock(t) {
@@ -74,7 +72,6 @@
   function select(index, autoplay = true) {
     if (current >= 0) {
       tracks[current].removeAttribute('aria-current');
-      tracks[current].querySelector('i').textContent = '▶';
     }
     current = (index + tracks.length) % tracks.length;
     const track = tracks[current];
@@ -136,7 +133,6 @@
         track.dataset.reel = '';
         track.querySelector('strong').textContent = file.name.replace(/\.[^.]+$/, '');
         track.querySelector('small').textContent = 'Local recording';
-        track.querySelector('i').textContent = '▶';
         bind(track, tracks.length);
         tracks.push(track);
         find('.track-list').append(track);

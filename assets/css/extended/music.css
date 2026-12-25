@@ -120,7 +120,10 @@
 .track img { border-radius: 6px; }
 .track span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .track small,.preview-note { display: block; color: var(--secondary); font-size: 14px; }
-.track i { font-style: normal; padding: 8px; }
+.track .playback-icon { flex: none; margin: 8px; }
+.playback-icon .pause-mark,
+.playing :is(.listen, .track[aria-current]) .play-mark { display: none; }
+.playing :is(.listen, .track[aria-current]) .pause-mark { display: inline; }
 .track:hover,.track[aria-current] { color: var(--accent); }
 .track[aria-current] img { outline: 2px solid; outline-offset: 2px; }
 .preview-note { margin: 20px 0; }
