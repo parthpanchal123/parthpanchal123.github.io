@@ -117,6 +117,10 @@ h1,h2,h3,h4,.brand {
   text-wrap: balance;
   color: var(--content);
 }
+.notebook .intro p {
+  font: 370 clamp(18px, 1.65vw, 22px)/1.6 var(--body-font);
+  letter-spacing: -.01em;
+}
 .intro p a { font-weight: 500; text-decoration-thickness: 1px; }
 .intro p a, .post-content p a {
   color: var(--accent);
