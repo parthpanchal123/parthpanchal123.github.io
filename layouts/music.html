@@ -32,7 +32,7 @@
         <div class="timing"><span>0:00</span><span>–:––</span></div>
         <div class="controls">
           <button data-step="-1" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>
-          <button class="listen" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button>
+          <button class="listen" aria-label="Play">{{ partial "playback_icon.html" . }}</button>
           <button data-step="1" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
         </div>
       </div>
@@ -62,7 +62,7 @@
       <a class="track" href="{{ $audio.RelPermalink }}" data-reel="{{ .reel | default "" }}">
         <img src="{{ $art.RelPermalink }}" width="52" height="52" alt="">
         <span><strong>{{ .title }}</strong><small>{{ if $preview }}Instrumental demo{{ else }}{{ with .artist }}Originally by {{ . }}{{ else }}Cover by {{ site.Params.author }}{{ end }}{{ with .language }} · {{ . }}{{ end }}{{ with .recorded }} · {{ time.Format "2 Jan 2006" . }}{{ end }}{{ end }}</small></span>
-        <i aria-hidden="true">▶</i>
+        {{ partial "playback_icon.html" . }}
       </a>
     {{ end }}
   </div>
